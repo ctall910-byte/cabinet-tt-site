@@ -1,0 +1,8 @@
+---
+const { items } = Astro.props;
+---
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-piste">
+    {[...items, ...items].map((t) => <span>{t}</span>)}
+  </div>
+</div>

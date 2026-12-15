@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LogoAnime from '../components/LogoAnime.astro';
+import Ticker from '../components/Ticker.astro';
+import ArticleCarte from '../components/ArticleCarte.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site.js';
+import { temoignages } from '../data/temoignages.js';
+import { wa } from '../lib/liens.js';
+
+const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);
+---
+<Base>
+  <main>
+    <section class="hero">
+      <div class="conteneur hero-grille">
+        <div class="rv">
+          <h1>Gérer, investir, grandir : votre commerce mérite des bases solides.</h1>
+          <p class="promesse">Le Cabinet TT accompagne les petits commerçants et les entrepreneurs du Mali : formation, mise en règle, gestion et outils simples.</p>
+          <div class="boutons">
+            <a class="btn btn-wa" href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}>Écrire sur WhatsApp</a>
+            <a class="btn btn-contour" href="/diagnostic/">Faire le diagnostic gratuit</a>
+          </div>
+        </div>
+        <LogoAnime />
+      </div>
+    </section>
+    <Ticker items={['Formations', 'Régularisation fiscale et légale', 'Accompagnement en gestion', 'Solutions digitales', "Boutique d'ebooks"]} />
+
+    <section class="section alterne">
+      <div class="conteneur">
+        <h2 class="section-titre">Ce que nous faisons</h2>
+        <div class="grille trois">
+          {site.domaines.map((d, i) => (
+            <a class="carte rv" style={`--i:${i}`} href={d.href}><h3>{d.titre}</h3><p>{d.texte}</p><span class="lien">{d.lien}</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <h2 class="section-titre">Ils nous font confiance</h2>
+        {temoignages.length === 0
+          ? <p class="a-remplacer">À REMPLACER : témoignages de clients (avec leur accord), dans src/data/temoignages.js. Rien n'est inventé ici.</p>
+          : <div class="grille">{temoignages.map((t, i) => <blockquote class="carte rv" style={`--i:${i}`}><p>« {t.texte} »</p><span class="meta">{t.nom}{t.activite ? `, ${t.activite}` : ''}</span></blockquote>)}</div>}
+      </div>
+    </section>
+
+    <section class="section alterne">
+      <div class="conteneur">
+        <h2 class="section-titre">Derniers articles</h2>
+        <div class="grille trois">{articles.map((a, i) => <ArticleCarte a={a} i={i} />)}</div>
+        <p style="margin-top:1.25rem"><a class="btn btn-contour" href="/blog/">Tous les articles</a></p>
+      </div>
+    </section>
+
+    <Cta />
+  </main>
+</Base>

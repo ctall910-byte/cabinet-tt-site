@@ -1,0 +1,9 @@
+---
+const { titre, intro } = Astro.props;
+---
+<section class="section">
+  <div class="conteneur rv">
+    <h1>{titre}</h1>
+    {intro && <p class="intro">{intro}</p>}
+  </div>
+</section>

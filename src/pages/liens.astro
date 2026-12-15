@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { wa } from '../lib/liens.js';
+const dernier = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date)[0];
+---
+<Base title="Nos liens" description="Tous les liens du Cabinet TT au même endroit." leger>
+  <main class="liens-page">
+    <h1>Cabinet TT</h1>
+    <p style="margin-inline:auto">{site.slogan}</p>
+    <a class="btn btn-wa" href={wa('Bonjour Cabinet TT, je vous écris depuis TikTok.')}>Écrire sur WhatsApp</a>
+    <a class="btn" href={site.boutique || '/boutique/'}>Boutique d'ebooks</a>
+    {dernier && <a class="btn btn-contour" href={`/blog/${dernier.id}/`}>Dernier article</a>}
+    <a class="btn btn-contour" href="/formations/">Formations</a>
+    <a class="btn btn-contour" href="/solutions/">Solutions digitales</a>
+    <a class="btn btn-contour" href="/ressources/">Ressources gratuites</a>
+  </main>
+</Base>

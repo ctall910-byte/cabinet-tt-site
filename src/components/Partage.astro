@@ -1,0 +1,21 @@
+---
+const { message = 'Lisez cet article du Cabinet TT' } = Astro.props;
+---
+<div class="partage" data-message={message}>
+  <a class="btn btn-wa" data-wa href="#" rel="noopener">Partager sur WhatsApp</a>
+  <a class="btn btn-contour" data-fb href="#" rel="noopener">Facebook</a>
+  <button class="btn btn-contour" type="button" data-copie>Copier le lien</button>
+</div>
+<script>
+  document.querySelectorAll('.partage').forEach((z) => {
+    const url = encodeURIComponent(location.href);
+    const msg = encodeURIComponent(z.dataset.message + ' ');
+    z.querySelector('[data-wa]').href = `https://wa.me/?text=${msg}${url}`;
+    z.querySelector('[data-fb]').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    const b = z.querySelector('[data-copie]');
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.textContent = 'Lien copié'; }
+      catch { b.textContent = "Copiez l'adresse dans la barre"; }
+    });
+  });
+</script>

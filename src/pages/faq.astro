@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTete from '../components/EnTete.astro';
+import Cta from '../components/Cta.astro';
+import { faq } from '../data/faq.js';
+---
+<Base title="Questions fréquentes" description="Les réponses aux questions les plus posées sur le Cabinet TT.">
+  <main>
+    <EnTete titre="Questions fréquentes" />
+    <section class="section"><div class="conteneur faq">{faq.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}</div></section>
+    <Cta titre="Votre question n'y est pas ?" message="Bonjour Cabinet TT, j'ai une question qui n'est pas dans la FAQ." />
+  </main>
+</Base>

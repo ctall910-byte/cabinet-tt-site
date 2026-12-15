@@ -1,0 +1,9 @@
+---
+const { a, i = 0 } = Astro.props;
+---
+<a class="carte rv" style={`--i:${i}`} href={`/blog/${a.id}/`} data-cat={a.data.categorie}>
+  <span class="meta">{a.data.categorie}</span>
+  <h3>{a.data.titre}</h3>
+  <p>{a.data.resume}</p>
+  <span class="lien">Lire l'article</span>
+</a>

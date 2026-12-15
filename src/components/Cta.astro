@@ -1,0 +1,11 @@
+---
+import { wa } from '../lib/liens.js';
+const { titre = 'Une question sur votre commerce ?', texte = 'Écrivez-nous. Le premier échange est gratuit, sans jargon.', message = 'Bonjour Cabinet TT, j\u2019ai une question sur mon commerce.', bouton = 'Écrire sur WhatsApp' } = Astro.props;
+---
+<section class="section sombre">
+  <div class="conteneur rv">
+    <h2>{titre}</h2>
+    <p>{texte}</p>
+    <a class="btn btn-wa" href={wa(message)}>{bouton}</a>
+  </div>
+</section>

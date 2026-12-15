@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EnTete from '../../components/EnTete.astro';
+import ArticleCarte from '../../components/ArticleCarte.astro';
+import { site } from '../../data/site.js';
+const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+---
+<Base title="Blog" description="Conseils et réflexions pour gérer, investir et grandir : gestion du commerce, fiscalité, entrepreneuriat.">
+  <main>
+    <EnTete titre="Blog" intro="Des conseils courts et concrets pour votre commerce, avec des exemples en FCFA." />
+    <section class="section"><div class="conteneur">
+      <div class="filtres" id="filtres">
+        <button type="button" data-cat="" aria-pressed="true">Tous</button>
+        {site.categoriesBlog.map((c) => <button type="button" data-cat={c} aria-pressed="false">{c}</button>)}
+      </div>
+      <div class="grille" id="liste">{articles.map((a, i) => <ArticleCarte a={a} i={i} />)}</div>
+      <p id="vide" hidden>Aucun article dans cette catégorie pour le moment.</p>
+    </div></section>
+  </main>
+</Base>
+<script>
+  const boutons = document.querySelectorAll('#filtres button');
+  const cartes = document.querySelectorAll('#liste [data-cat]');
+  const vide = document.getElementById('vide');
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    cartes.forEach((c) => { const ok = !b.dataset.cat || c.dataset.cat === b.dataset.cat; c.hidden = !ok; if (ok) n++; });
+    vide.hidden = n > 0;
+  }));
+</script>

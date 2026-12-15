@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTete from '../components/EnTete.astro';
+import Formations from '../components/Formations.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base title="Formations" description="Formations simples pour petits commerçants et entrepreneurs du Mali : comptes, bénéfice, démarches, vente en ligne.">
+  <main>
+    <EnTete titre="Formations" intro="Des formations courtes et concrètes, avec des exemples en FCFA. Cliquez sur une formation pour voir le détail." />
+    <section class="section alterne"><div class="conteneur"><Formations /></div></section>
+    <Cta titre="Parlons de votre situation" message="Bonjour Cabinet TT, je voudrais des informations sur vos formations." />
+  </main>
+</Base>

@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site.js';
+import { wa, fcfa } from '../lib/liens.js';
+const { p, i = 0 } = Astro.props;
+const lien = p.lien || site.boutique;
+const achat = p.prix && lien;
+---
+<article class="vignette rv" style={`--i:${i}`}>
+  <div class="vignette-image">
+    {p.image ? <img src={p.image} alt={p.titre} loading="lazy" /> : <span>{p.titre}</span>}
+  </div>
+  <div class="vignette-corps">
+    <h3>{p.titre}</h3>
+    <p>{p.texte}</p>
+    <p class="prix">{p.prix ? fcfa(p.prix) : 'Bientôt disponible'}</p>
+    {achat
+      ? <a class="btn" href={lien} rel="noopener">Acheter sur Chariow</a>
+      : <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, je suis intéressé par « ${p.titre} ».`)}>Demander sur WhatsApp</a>}
+  </div>
+</article>

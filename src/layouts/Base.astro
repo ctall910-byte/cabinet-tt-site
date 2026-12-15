@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+import { wa } from '../lib/liens.js';
+
+const { title, description = site.description, leger = false } = Astro.props;
+const titre = title ? `${title} | ${site.nom}` : `${site.nom} : ${site.slogan}`;
+const chemin = Astro.url.pathname;
+const actif = (href) => (chemin === href || chemin.startsWith(href) ? 'page' : undefined);
+const canonique = new URL(chemin, Astro.site);
+const r = site.reseaux;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titre}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#03325C" />
+  <link rel="canonical" href={canonique} />
+  <link rel="icon" href="/images/logo.png" />
+  <meta property="og:title" content={titre} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:image" content={new URL('/images/logo.png', Astro.site)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  {leger ? (
+    <header class="entete entete-leger"><a class="logo" href="/"><img src="/images/logo.png" alt="Cabinet TT" width="62" height="48" /></a></header>
+  ) : (
+    <header class="entete">
+      <div class="conteneur entete-ligne">
+        <a class="logo" href="/"><img src="/images/logo.png" alt="Cabinet TT - Gérer, Investir, Grandir" width="62" height="48" /></a>
+        <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav class="menu" id="menu" aria-label="Menu principal">
+          {site.menu.map((m) => <a href={m.href} aria-current={actif(m.href)}>{m.label}</a>)}
+        </nav>
+      </div>
+    </header>
+  )}
+
+  <slot />
+
+  {!leger && (
+    <footer class="pied">
+      <div class="conteneur">
+        <div class="pied-grille">
+          <div>
+            <h3>{site.nom}</h3>
+            <p>{site.slogan}<br />Nous accompagnons les petits commerçants et les entrepreneurs du Mali.</p>
+          </div>
+          <div>
+            <h3>Pages utiles</h3>
+            <ul>{site.pied.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Nous joindre</h3>
+            <ul>
+              {site.telephone && <li>Tél. : {site.telephone}</li>}
+              {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+              {site.adresse && <li>{site.adresse}</li>}
+              <li><a href={wa()}>Écrire sur WhatsApp</a></li>
+              {r.tiktok && <li><a href={r.tiktok} rel="noopener">TikTok</a></li>}
+              {r.facebook && <li><a href={r.facebook} rel="noopener">Facebook</a></li>}
+              {site.boutique && <li><a href={site.boutique} rel="noopener">Boutique Chariow</a></li>}
+            </ul>
+          </div>
+        </div>
+        <div class="pied-bas">© {new Date().getFullYear()} {site.nom}. Tous droits réservés.</div>
+      </div>
+    </footer>
+  )}
+
+  <a class="wa-flottant" href={wa()} aria-label="Écrire au Cabinet TT sur WhatsApp">WhatsApp</a>
+
+  <script>
+    // Menu ☰ sur téléphone
+    const bouton = document.querySelector('.menu-bouton');
+    const menu = document.querySelector('.menu');
+    bouton?.addEventListener('click', () => {
+      const ouvert = menu.classList.toggle('ouvert');
+      bouton.setAttribute('aria-expanded', String(ouvert));
+    });
+    // Apparition des cartes au défilement
+    const els = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((liste) => {
+        liste.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach((e) => obs.observe(e));
+    } else {
+      els.forEach((e) => e.classList.add('vu'));
+    }
+  </script>
+</body>
+</html>

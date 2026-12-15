@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTete from '../components/EnTete.astro';
+import Vignette from '../components/Vignette.astro';
+import Cta from '../components/Cta.astro';
+import { produits } from '../data/produits.js';
+const liste = produits.filter((p) => p.type === 'solution');
+---
+<Base title="Solutions digitales" description="Ne ka Djaté, Technote et nos outils numériques pour commerçants et enseignants du Mali.">
+  <main>
+    <EnTete titre="Solutions digitales" intro="Des outils simples, pensés pour le terrain : pas de fonctions compliquées, juste ce qui sert vraiment." />
+    <section class="section alterne"><div class="conteneur"><div class="grille">{liste.map((p, i) => <Vignette p={p} i={i} />)}</div></div></section>
+    <section class="section"><div class="conteneur rv"><h2>Bientôt</h2><p>Un logiciel de gestion pour les centres de formation est en préparation.</p></div></section>
+    <Cta titre="Une question sur nos outils ?" message="Bonjour Cabinet TT, je voudrais des informations sur vos solutions digitales." />
+  </main>
+</Base>

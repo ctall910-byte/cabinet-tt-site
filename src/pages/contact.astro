@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTete from '../components/EnTete.astro';
+import { site } from '../data/site.js';
+import { wa } from '../lib/liens.js';
+const manque = '<span class="a-remplacer">À REMPLACER dans src/data/site.js</span>';
+---
+<Base title="Contact" description="Écrivez au Cabinet TT sur WhatsApp, par téléphone ou par e-mail.">
+  <main>
+    <EnTete titre="Contact" intro="Le plus rapide : un message WhatsApp. Nous répondons dès que possible." />
+    <section class="section"><div class="conteneur">
+      <p><a class="btn btn-wa" href={wa('Bonjour Cabinet TT, je vous écris depuis votre site.')}>Écrire sur WhatsApp</a></p>
+      <h2 style="margin-top:2rem">Autres moyens</h2>
+      <ul class="contact-liste">
+        <li><strong>Téléphone :</strong> {site.telephone ? site.telephone : <Fragment set:html={manque} />}</li>
+        <li><strong>E-mail :</strong> {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Fragment set:html={manque} />}</li>
+        <li><strong>Adresse :</strong> {site.adresse ? site.adresse : <Fragment set:html={manque} />}</li>
+      </ul>
+      <p>Vous préférez réfléchir d'abord ? Essayez le <a href="/diagnostic/">diagnostic gratuit</a> ou lisez les <a href="/faq/">questions fréquentes</a>.</p>
+    </div></section>
+  </main>
+</Base>

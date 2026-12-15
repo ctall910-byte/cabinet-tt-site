@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Partage from '../../components/Partage.astro';
+import Cta from '../../components/Cta.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('blog');
+  return articles.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const date = a.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={a.data.titre} description={a.data.resume}>
+  <main>
+    <article class="section"><div class="conteneur article">
+      <p class="meta">{a.data.categorie} · {date}</p>
+      <h1>{a.data.titre}</h1>
+      <Content />
+      <Partage message={a.data.titre} />
+    </div></article>
+    <Cta titre="Besoin d'un coup de main ?" message={a.data.message} />
+  </main>
+</Base>
