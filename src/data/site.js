@@ -10,7 +10,7 @@ export const site = {
   email: '',
   adresse: '',
   reseaux: { tiktok: '', facebook: '' },  // liens complets
-  boutique: '',   // lien de la boutique Chariow
+  boutique: 'https://cabinet-tt.mychariow.com',   // boutique Chariow
 
   menu: [
     { href: '/formations/', label: 'Formations' },
@@ -35,7 +35,7 @@ export const site = {
     { titre: 'Régularisation fiscale et légale', texte: 'Mise en règle, démarches et documents à fournir.', href: '/fiscalite/', lien: 'Être en règle' },
     { titre: 'Accompagnement en gestion', texte: 'Tenir vos comptes, séparer votre argent, suivre votre rentabilité.', href: '/gestion/', lien: 'Mieux gérer' },
     { titre: 'Solutions digitales', texte: "Ne ka Djaté, Technote et d'autres outils simples.", href: '/solutions/', lien: 'Découvrir' },
-    { titre: 'Boutique', texte: 'Ebooks et outils à télécharger, payés sur Chariow.', href: '/boutique/', lien: 'Aller à la boutique' },
+    { titre: 'Boutique', texte: 'Guides et outils Excel à télécharger, payés sur Chariow.', href: '/boutique/', lien: 'Aller à la boutique' },
     { titre: 'Ressources gratuites', texte: 'Modèles et fiches pratiques à télécharger.', href: '/ressources/', lien: 'Télécharger' },
   ],
 

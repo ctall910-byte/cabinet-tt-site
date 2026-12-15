@@ -4,12 +4,13 @@ import EnTete from '../components/EnTete.astro';
 import Vignette from '../components/Vignette.astro';
 import Cta from '../components/Cta.astro';
 import { produits } from '../data/produits.js';
-const liste = produits.filter((p) => p.type === 'ebook');
+const liste = produits.filter((p) => p.type === 'ebook' && !p.gratuit);
 ---
-<Base title="Boutique" description="Ebooks du Cabinet TT : gestion, argent et organisation expliqués simplement, à acheter sur Chariow.">
+<Base title="Boutique" description="Guides pratiques et outils Excel du Cabinet TT : comptabilité simple, gestion, microcrédit, création d'entreprise. Paiement sur Chariow.">
   <main>
-    <EnTete titre="Boutique" intro="Des ebooks courts et clairs, avec des exemples en FCFA. Le paiement se fait sur notre boutique Chariow." />
+    <EnTete titre="Boutique" intro="Des guides courts et clairs et des outils Excel, avec des exemples en FCFA. Le paiement se fait sur notre boutique Chariow, par Mobile Money." />
     <section class="section alterne"><div class="conteneur"><div class="grille trois">{liste.map((p, i) => <Vignette p={p} i={i} />)}</div></div></section>
-    <Cta titre="Une question sur un ebook ?" message="Bonjour Cabinet TT, j'ai une question sur vos ebooks." bouton="Poser une question" />
+    <section class="section"><div class="conteneur rv"><p>Vous cherchez un guide gratuit ? Rendez-vous sur la page <a href="/ressources/">Ressources gratuites</a>.</p></div></section>
+    <Cta titre="Une question sur un guide ?" message="Bonjour Cabinet TT, j'ai une question sur vos guides." bouton="Poser une question" />
   </main>
 </Base>

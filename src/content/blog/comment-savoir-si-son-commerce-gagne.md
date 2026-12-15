@@ -27,5 +27,5 @@ Ventes 400 000 moins marchandises vendues 280 000 donnent 120 000 FCFA. On retir
 
 Si le bénéfice est positif, vous savez combien vous pouvez vous payer. S'il est faible ou négatif, regardez deux choses : vos prix de vente sont-ils assez au-dessus de vos prix d'achat, et vos dépenses sont-elles trop lourdes ? Refaites ce calcul chaque mois pour voir si vous progressez.
 
-Pour aller plus loin, notre ebook « Mon commerce gagne-t-il vraiment ? » explique la méthode pas à pas.
+Pour aller plus loin, notre guide « Comptabilité simple pour commerçants et artisans » explique la méthode pas à pas.
 
