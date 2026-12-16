@@ -1,10 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
+import { site } from '../data/site.js';
+import { questions, niveaux } from '../data/diagnostic.js';
 ---
-<Base title="Diagnostic gratuit" description="Quelques questions simples pour savoir où en est votre gestion.">
+<Base title="Diagnostic gratuit" description="8 questions simples pour savoir où en est la gestion de votre commerce, avec des conseils adaptés et un message WhatsApp prérempli.">
   <main>
-    <EnTete titre="Diagnostic gratuit" />
-    <section class="section"><div class="conteneur"><p class="a-remplacer">Page en construction : le contenu sera ajouté à la prochaine étape.</p></div></section>
+    <EnTete titre="Diagnostic gratuit" intro="8 questions, 1 minute. Répondez honnêtement : personne ne vous juge, le but est de voir où agir en premier." />
+    <section class="section"><div class="conteneur">
+      <form id="quiz" novalidate data-wa={site.whatsapp} data-niveaux={JSON.stringify(niveaux)} data-questions={JSON.stringify(questions.map((q) => [q.id, q.conseil]))}>
+        {questions.map((q) => (
+          <fieldset class="question rv">
+            <legend>{q.q}</legend>
+            <div class="choix">
+              <label><input type="radio" name={q.id} value="2" /><span>Oui</span></label>
+              <label><input type="radio" name={q.id} value="1" /><span>Parfois</span></label>
+              <label><input type="radio" name={q.id} value="0" /><span>Non</span></label>
+            </div>
+          </fieldset>
+        ))}
+        <p id="erreur" class="erreur" hidden>Merci de répondre à toutes les questions.</p>
+        <button type="submit" class="btn">Voir mon résultat</button>
+      </form>
+      <div id="resultat" class="resultat" hidden tabindex="-1">
+        <p class="score"><span id="score"></span> / 16</p>
+        <h2 id="r-titre"></h2>
+        <p id="r-texte"></p>
+        <div id="r-points" hidden><h3>À améliorer en priorité</h3><ul class="liste" id="r-liste"></ul></div>
+        <div class="boutons">
+          <a class="btn btn-wa" id="r-wa" href="/contact/">Recevoir des conseils sur WhatsApp</a>
+          <a class="btn btn-contour" href="/boutique/">Voir les guides</a>
+          <button type="button" class="btn btn-contour" id="recommencer">Recommencer</button>
+        </div>
+      </div>
+    </div></section>
   </main>
 </Base>
+<script>
+  const form = document.getElementById('quiz');
+  const res = document.getElementById('resultat');
+  const niveaux = JSON.parse(form.dataset.niveaux);
+  const questions = JSON.parse(form.dataset.questions);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (questions.some(([id]) => data.get(id) === null)) { document.getElementById('erreur').hidden = false; return; }
+    document.getElementById('erreur').hidden = true;
+    let score = 0;
+    const faibles = [];
+    questions.forEach(([id, conseil]) => { const v = Number(data.get(id)); score += v; if (v < 2) faibles.push(conseil); });
+    const niveau = niveaux.find((n) => score <= n.max);
+    document.getElementById('score').textContent = String(score);
+    document.getElementById('r-titre').textContent = niveau.titre;
+    document.getElementById('r-texte').textContent = niveau.texte;
+    const liste = document.getElementById('r-liste');
+    liste.innerHTML = '';
+    faibles.slice(0, 4).forEach((c) => { const li = document.createElement('li'); li.textContent = c; liste.appendChild(li); });
+    document.getElementById('r-points').hidden = faibles.length === 0;
+    const msg = `Bonjour Cabinet TT, j'ai fait le diagnostic gratuit : ${score}/16 (${niveau.titre}). Pouvez-vous me conseiller ?`;
+    if (form.dataset.wa) document.getElementById('r-wa').href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`;
+    form.hidden = true; res.hidden = false; res.focus();
+  });
+  document.getElementById('recommencer').addEventListener('click', () => { form.reset(); form.hidden = false; res.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>

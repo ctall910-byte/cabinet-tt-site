@@ -1,20 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
+import IconeWa from '../components/IconeWa.astro';
 import { site } from '../data/site.js';
 import { wa } from '../lib/liens.js';
-const manque = '<span class="a-remplacer">À REMPLACER dans src/data/site.js</span>';
+const message = encodeURIComponent('Bonjour Cabinet TT, je vous écris depuis votre site.');
 ---
-<Base title="Contact" description="Écrivez au Cabinet TT sur WhatsApp, par téléphone ou par e-mail.">
+<Base title="Contact" description="Écrivez au Cabinet TT sur WhatsApp, par téléphone ou par e-mail. Niamakoro, Bamako.">
   <main>
     <EnTete titre="Contact" intro="Le plus rapide : un message WhatsApp. Nous répondons dès que possible." />
     <section class="section"><div class="conteneur">
-      <p><a class="btn btn-wa" href={wa('Bonjour Cabinet TT, je vous écris depuis votre site.')}>Écrire sur WhatsApp</a></p>
-      <h2 style="margin-top:2rem">Autres moyens</h2>
+      <div class="boutons">
+        {site.telephones.map((t) => <a class="btn btn-wa" href={`https://wa.me/${t.wa}?text=${message}`}><IconeWa />WhatsApp {t.texte}</a>)}
+      </div>
+      <h2 style="margin-top:2.2rem">Autres moyens</h2>
       <ul class="contact-liste">
-        <li><strong>Téléphone :</strong> {site.telephone ? site.telephone : <Fragment set:html={manque} />}</li>
-        <li><strong>E-mail :</strong> {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Fragment set:html={manque} />}</li>
-        <li><strong>Adresse :</strong> {site.adresse ? site.adresse : <Fragment set:html={manque} />}</li>
+        <li><strong>Téléphone :</strong> {site.telephones.map((t, i) => <><a href={`tel:+${t.wa}`}>{t.texte}</a>{i < site.telephones.length - 1 ? ' · ' : ''}</>)}</li>
+        <li><strong>E-mail :</strong> <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`mailto:${site.emailSecondaire}`}>{site.emailSecondaire}</a></li>
+        <li><strong>Adresse :</strong> {site.adresse}</li>
       </ul>
       <p>Vous préférez réfléchir d'abord ? Essayez le <a href="/diagnostic/">diagnostic gratuit</a> ou lisez les <a href="/faq/">questions fréquentes</a>.</p>
     </div></section>

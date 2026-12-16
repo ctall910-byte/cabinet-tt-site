@@ -4,21 +4,24 @@ import { wa, fcfa } from '../lib/liens.js';
 const { p, i = 0 } = Astro.props;
 const lien = p.lien || site.boutique;
 const disponible = p.gratuit || p.prix || p.prixLibre;
-let prix = 'Bientôt disponible';
+let prix = p.statut || 'Bientôt disponible';
 if (p.gratuit) prix = 'Gratuit';
 else if (p.prixLibre) prix = `À partir de ${fcfa(p.prixLibre)}`;
 else if (p.prix) prix = fcfa(p.prix);
+const promo = p.prixBarre ? Math.round((1 - p.prix / p.prixBarre) * 100) : 0;
 ---
 <article class="vignette rv" style={`--i:${i}`}>
-  <div class="vignette-image">
-    {p.image ? <img src={p.image} alt={p.titre} loading="lazy" /> : <span>{p.titre}</span>}
+  <div class:list={['vignette-image', { logo: p.logo }]}>
+    {p.image ? <img src={p.image} alt={p.titre} loading="lazy" decoding="async" width="400" height="300" /> : <span>{p.titre}</span>}
+    {promo > 0 && <span class="etiquette">-{promo} %</span>}
+    {p.statut && <span class="etiquette">{p.statut}</span>}
   </div>
   <div class="vignette-corps">
     <h3>{p.titre}</h3>
     <p>{p.texte}</p>
-    <p class="prix">{prix}{p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>
+    {!p.statut && <p class="prix">{prix}{p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>}
     {disponible && lien
       ? <a class="btn" href={lien} rel="noopener">{p.gratuit ? 'Télécharger gratuitement' : 'Voir sur Chariow'}</a>
-      : <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, je suis intéressé par « ${p.titre} ».`)}>Demander sur WhatsApp</a>}
+      : <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, prévenez-moi quand « ${p.titre} » sera disponible.`)}>Être prévenu du lancement</a>}
   </div>
 </article>

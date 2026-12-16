@@ -3,13 +3,26 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LogoAnime from '../components/LogoAnime.astro';
 import Ticker from '../components/Ticker.astro';
+import Icone from '../components/Icone.astro';
+import Vignette from '../components/Vignette.astro';
 import ArticleCarte from '../components/ArticleCarte.astro';
+import IconeWa from '../components/IconeWa.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site.js';
+import { produits } from '../data/produits.js';
 import { temoignages } from '../data/temoignages.js';
 import { wa } from '../lib/liens.js';
 
 const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);
+const guides = produits.filter((p) => p.type === 'ebook' && !p.gratuit);
+const vedettes = guides.slice(0, 3);
+const icones = ['formations', 'fiscalite', 'gestion', 'solutions', 'boutique', 'ressources'];
+const confiance = [
+  ['diplome', 'Master en comptabilité, contrôle et audit'],
+  ['prof', 'Enseignant et formateur'],
+  ['guides', `${produits.filter((p) => p.type === 'ebook').length} guides disponibles sur Chariow`],
+  ['fcfa', 'Exemples en FCFA, langage simple'],
+];
 ---
 <Base>
   <main>
@@ -19,21 +32,25 @@ const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.da
           <h1>Gérer, investir, grandir : votre commerce mérite des bases solides.</h1>
           <p class="promesse">Le Cabinet TT accompagne les petits commerçants et les entrepreneurs du Mali : formation, mise en règle, gestion et outils simples.</p>
           <div class="boutons">
-            <a class="btn btn-wa" href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}>Écrire sur WhatsApp</a>
+            <a class="btn btn-wa" href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}><IconeWa />Écrire sur WhatsApp</a>
             <a class="btn btn-contour" href="/diagnostic/">Faire le diagnostic gratuit</a>
           </div>
         </div>
         <LogoAnime />
       </div>
     </section>
-    <Ticker items={['Formations', 'Régularisation fiscale et légale', 'Accompagnement en gestion', 'Solutions digitales', "Boutique d'ebooks"]} />
+    <Ticker items={['Formations', 'Régularisation fiscale et légale', 'Accompagnement en gestion', 'Solutions digitales', 'Guides et outils Excel']} />
+
+    <div class="conteneur confiance">
+      {confiance.map(([ic, t]) => <div class="rv"><Icone nom={ic} /><span>{t}</span></div>)}
+    </div>
 
     <section class="section alterne">
       <div class="conteneur">
         <h2 class="section-titre">Ce que nous faisons</h2>
         <div class="grille trois">
           {site.domaines.map((d, i) => (
-            <a class="carte rv" style={`--i:${i}`} href={d.href}><h3>{d.titre}</h3><p>{d.texte}</p><span class="lien">{d.lien}</span></a>
+            <a class="carte rv" style={`--i:${i}`} href={d.href}><Icone nom={icones[i]} /><h3>{d.titre}</h3><p>{d.texte}</p><span class="lien">{d.lien} →</span></a>
           ))}
         </div>
       </div>
@@ -41,14 +58,22 @@ const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.da
 
     <section class="section">
       <div class="conteneur">
-        <h2 class="section-titre">Ils nous font confiance</h2>
-        {temoignages.length === 0
-          ? <p class="a-remplacer">À REMPLACER : témoignages de clients (avec leur accord), dans src/data/temoignages.js. Rien n'est inventé ici.</p>
-          : <div class="grille">{temoignages.map((t, i) => <blockquote class="carte rv" style={`--i:${i}`}><p>« {t.texte} »</p><span class="meta">{t.nom}{t.activite ? `, ${t.activite}` : ''}</span></blockquote>)}</div>}
+        <h2 class="section-titre">Nos guides les plus utiles</h2>
+        <div class="grille trois">{vedettes.map((p, i) => <Vignette p={p} i={i} />)}</div>
+        <p style="margin-top:1.25rem"><a class="btn btn-contour" href="/boutique/">Voir tous les guides</a></p>
       </div>
     </section>
 
-    <section class="section alterne">
+    {temoignages.length > 0 && (
+      <section class="section alterne">
+        <div class="conteneur">
+          <h2 class="section-titre">Ils nous font confiance</h2>
+          <div class="grille">{temoignages.map((t, i) => <blockquote class="carte rv" style={`--i:${i}`}><p>« {t.texte} »</p><span class="meta">{t.nom}{t.activite ? `, ${t.activite}` : ''}</span></blockquote>)}</div>
+        </div>
+      </section>
+    )}
+
+    <section class="section">
       <div class="conteneur">
         <h2 class="section-titre">Derniers articles</h2>
         <div class="grille trois">{articles.map((a, i) => <ArticleCarte a={a} i={i} />)}</div>

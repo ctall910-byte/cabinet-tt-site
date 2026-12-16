@@ -4,13 +4,18 @@ export const site = {
   slogan: 'Gérer · Investir · Grandir',
   description: 'Le Cabinet TT accompagne les petits commerçants et entrepreneurs du Mali : formation, régularisation fiscale, gestion et solutions digitales.',
 
-  // À REMPLACER : coordonnées (laisser vide tant qu'on ne les a pas)
-  whatsapp: '',   // numéro avec indicatif, sans + ni espaces (ex. 223XXXXXXXX)
-  telephone: '',
-  email: '',
-  adresse: '',
-  reseaux: { tiktok: '', facebook: '' },  // liens complets
+  // Coordonnées
+  whatsapp: '22374531003',   // numéro principal pour les boutons WhatsApp (indicatif sans + ni espaces)
+  telephones: [
+    { texte: '+223 74 53 10 03', wa: '22374531003' },
+    { texte: '+223 64 68 01 52', wa: '22364680152' },
+  ],
+  email: 'Contact.cabinet.tt@gmail.com',
+  emailSecondaire: 'Cotall910@gmail.com',
+  adresse: "Niamakoro, cité Unicef, près de l'école Chaîne Grise, Bamako",
+  reseaux: { tiktok: '', facebook: '' },  // liens complets (cachés tant qu'ils sont vides)
   boutique: 'https://cabinet-tt.mychariow.com',   // boutique Chariow
+  photo: '',      // ex. '/images/cheick-oumar.jpg' (cachée tant que vide)
 
   menu: [
     { href: '/formations/', label: 'Formations' },
