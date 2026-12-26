@@ -18,6 +18,7 @@ const message = encodeURIComponent('Bonjour Cabinet TT, je vous écris depuis vo
         <li><strong>Téléphone :</strong> {site.telephones.map((t, i) => <><a href={`tel:+${t.wa}`}>{t.texte}</a>{i < site.telephones.length - 1 ? ' · ' : ''}</>)}</li>
         <li><strong>E-mail :</strong> <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`mailto:${site.emailSecondaire}`}>{site.emailSecondaire}</a></li>
         <li><strong>Adresse :</strong> {site.adresse}</li>
+        <li><strong>Horaires de réponse :</strong> {site.horaires}</li>
       </ul>
       <p>Vous préférez réfléchir d'abord ? Essayez le <a href="/diagnostic/">diagnostic gratuit</a> ou lisez les <a href="/faq/">questions fréquentes</a>.</p>
     </div></section>

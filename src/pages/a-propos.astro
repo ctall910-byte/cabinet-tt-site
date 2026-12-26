@@ -10,8 +10,8 @@ const valeurs = [['Simplicité', 'Des mots clairs et des méthodes que l\u2019on
   <main>
     <EnTete titre="À propos" intro="Le Cabinet TT aide les petits commerçants et les entrepreneurs du Mali à mieux gérer, à investir avec prudence et à faire grandir leur activité." />
     <section class="section">
-      <div class="conteneur rv" style="display:grid;gap:1.5rem;align-items:center">
-        {site.photo && <img src={site.photo} alt="Cheick Oumar TALL" width="320" height="320" style="border-radius:var(--rayon);max-width:260px" />}
+      <div class="conteneur rv" style="display:grid;gap:1.8rem;align-items:center;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        {site.photo && <img class="photo-portrait" src={site.photo} alt="Cheick Oumar TALL" width="800" height="1000" loading="lazy" />}
         <div>
           <h2 class="section-titre">Cheick Oumar TALL</h2>
           <p>Cheick Oumar TALL est titulaire d'un master en comptabilité, contrôle et audit. Enseignant et formateur, il accompagne les petits entrepreneurs dans leur régularisation fiscale et légale, et dans la gestion de leur commerce.</p>

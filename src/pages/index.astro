@@ -9,8 +9,10 @@ import ArticleCarte from '../components/ArticleCarte.astro';
 import IconeWa from '../components/IconeWa.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site.js';
-import { produits } from '../data/produits.js';
-import { temoignages } from '../data/temoignages.js';
+import produitsData from '../data/produits.json';
+import temoignagesData from '../data/temoignages.json';
+const produits = produitsData.produits;
+const temoignages = temoignagesData.temoignages;
 import { wa } from '../lib/liens.js';
 
 const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);

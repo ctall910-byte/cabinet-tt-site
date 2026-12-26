@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
 import Vignette from '../components/Vignette.astro';
 import Cta from '../components/Cta.astro';
-import { produits } from '../data/produits.js';
+import produitsData from '../data/produits.json';
+const produits = produitsData.produits;
 const liste = produits.filter((p) => p.gratuit);
 ---
 <Base title="Ressources gratuites" description="Guides gratuits du Cabinet TT à télécharger : séparer son argent, comprendre le vocabulaire de l'entrepreneur.">

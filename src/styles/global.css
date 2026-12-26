@@ -246,3 +246,11 @@ a.carte:hover, .carte-bouton:hover { box-shadow: 0 10px 24px var(--ombre); trans
 /* Bouton WhatsApp toujours visible */
 .wa-flottant { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: inline-flex; align-items: center; gap: .5rem; background: var(--whatsapp); color: #063B1C; font-weight: 700; text-decoration: none; padding: .8rem 1.2rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
 .wa-flottant:hover { background: #1EBE5A; }
+
+/* Annonce promo (petite barre discrète, fermable) */
+.promo { background: var(--bandeau); color: #fff; font-size: .95rem; padding: .45rem 2.6rem .45rem 1rem; text-align: center; position: relative; }
+.promo a { color: #fff; font-weight: 700; margin-left: .6rem; }
+.promo button { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.promo[hidden] { display: none; }
+.photo-portrait { border-radius: var(--rayon); width: 100%; max-width: 280px; height: auto; box-shadow: 0 10px 26px var(--ombre); }
+.horaires { font-size: .95rem; opacity: .9; }

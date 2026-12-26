@@ -1,0 +1,26 @@
+---
+import promo from '../data/promo.json';
+const visible = promo.actif && promo.texte;
+---
+{visible && (
+  <div class="promo" data-fin={promo.finDate || ''} hidden>
+    <span>{promo.texte}</span>
+    {promo.lien && <a href={promo.lien}>{promo.libelleLien || 'En profiter'}</a>}
+    <button type="button" aria-label="Fermer l'annonce">×</button>
+  </div>
+)}
+<script>
+  const p = document.querySelector('.promo');
+  if (p) {
+    const fin = p.dataset.fin;
+    const perimee = fin && Date.now() > new Date(fin + 'T23:59:59').getTime();
+    let fermee = false;
+    try { fermee = sessionStorage.getItem('promoFermee') === '1'; } catch (e) {}
+    if (perimee || fermee) p.remove();
+    else p.hidden = false;
+    p.querySelector('button')?.addEventListener('click', () => {
+      p.remove();
+      try { sessionStorage.setItem('promoFermee', '1'); } catch (e) {}
+    });
+  }
+</script>

@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
 import Vignette from '../components/Vignette.astro';
 import Cta from '../components/Cta.astro';
-import { produits } from '../data/produits.js';
+import produitsData from '../data/produits.json';
+const produits = produitsData.produits;
 const liste = produits.filter((p) => p.type === 'solution');
 ---
 <Base title="Solutions digitales" description="Ne ka Djaté, Technote et nos outils numériques pour commerçants et enseignants du Mali.">

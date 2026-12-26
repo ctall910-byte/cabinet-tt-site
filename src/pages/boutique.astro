@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
 import Vignette from '../components/Vignette.astro';
 import Cta from '../components/Cta.astro';
-import { produits } from '../data/produits.js';
+import produitsData from '../data/produits.json';
+const produits = produitsData.produits;
 const liste = produits.filter((p) => p.type === 'ebook' && !p.gratuit);
 ---
 <Base title="Boutique" description="Guides pratiques et outils Excel du Cabinet TT : comptabilité simple, gestion, microcrédit, création d'entreprise. Paiement sur Chariow.">

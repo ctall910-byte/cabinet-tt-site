@@ -1,0 +1,147 @@
+# Panneau d'administration du site (Sveltia CMS).
+# Connexion : jeton personnel GitHub (voir GUIDE-ADMIN.md).
+backend:
+  name: github
+  repo: ctall910-byte/cabinet-tt-site
+  branch: main
+
+locale: fr
+site_url: https://cabinet-tt.vercel.app
+display_url: https://cabinet-tt.vercel.app
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog
+    label: Articles du blog
+    label_singular: Article
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: titre
+    slug: '{{slug}}'
+    summary: '{{titre}} ({{categorie}})'
+    sortable_fields: [date, titre]
+    fields:
+      - { label: Titre, name: titre, widget: string }
+      - { label: Date de publication, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - label: Catégorie
+        name: categorie
+        widget: select
+        options:
+          - Gestion du commerce
+          - Fiscalité et régularisation
+          - Entrepreneuriat
+          - Outils et solutions digitales
+          - Réflexions et mindset
+      - { label: Résumé (1 à 2 phrases), name: resume, widget: text }
+      - { label: Message WhatsApp en fin d'article, name: message, widget: string, required: false, hint: "Ex. : Bonjour Cabinet TT, je voudrais de l'aide pour ..." }
+      - { label: Texte de l'article, name: body, widget: markdown }
+
+  - name: donnees
+    label: Formations, guides, promo et réglages
+    files:
+      - name: formations
+        label: Formations
+        file: src/data/formations.json
+        format: json
+        fields:
+          - label: Formations
+            name: formations
+            widget: list
+            label_singular: formation
+            summary: '{{fields.titre}} : {{fields.prix}} FCFA'
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Phrase courte (carte), name: resume, widget: string }
+              - { label: Public visé, name: public, widget: string }
+              - { label: Durée, name: duree, widget: string, hint: "Ex. : 2 séances de 2 h" }
+              - { label: Prix en FCFA, name: prix, widget: number, value_type: int, min: 0 }
+              - { label: Programme (une ligne par point), name: programme, widget: list, field: { label: Point, name: point, widget: string } }
+
+      - name: produits
+        label: Guides, outils et solutions (boutique)
+        file: src/data/produits.json
+        format: json
+        fields:
+          - label: Produits
+            name: produits
+            widget: list
+            label_singular: produit
+            summary: '{{fields.titre}}'
+            fields:
+              - { label: Type, name: type, widget: select, options: [{ label: Guide ou outil (page Boutique), value: ebook }, { label: Solution digitale (page Solutions), value: solution }] }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Description courte, name: texte, widget: text }
+              - { label: Prix actuel en FCFA, name: prix, widget: number, value_type: int, min: 0, required: false, hint: "Laisser vide si gratuit, à prix libre ou pas encore disponible" }
+              - { label: Ancien prix barré en FCFA (promotion), name: prixBarre, widget: number, value_type: int, min: 0, required: false }
+              - { label: Prix libre (minimum en FCFA), name: prixLibre, widget: number, value_type: int, min: 0, required: false }
+              - { label: Gratuit (page Ressources gratuites), name: gratuit, widget: boolean, required: false, default: false }
+              - { label: Statut (ex. En développement), name: statut, widget: string, required: false, hint: "Remplace le prix. Laisser vide pour un produit en vente." }
+              - { label: Lien Chariow du produit, name: lien, widget: string, required: false, hint: "Ex. : https://cabinet-tt.mychariow.com/prd_xxxxxxxx" }
+              - { label: Image (couverture), name: image, widget: image, required: false }
+              - { label: Image en petit logo (applications), name: logo, widget: boolean, required: false, default: false }
+
+      - name: promo
+        label: Annonce promo (barre en haut du site)
+        file: src/data/promo.json
+        format: json
+        fields:
+          - { label: Afficher l'annonce, name: actif, widget: boolean, default: false }
+          - { label: Texte de l'annonce, name: texte, widget: string, required: false, hint: "Ex. : -40 % sur tous les guides jusqu'au 31 décembre" }
+          - { label: Lien du bouton, name: lien, widget: string, required: false, hint: "Ex. : /boutique/ ou un lien Chariow" }
+          - { label: Texte du bouton, name: libelleLien, widget: string, required: false, default: En profiter }
+          - { label: Dernier jour de l'annonce, name: finDate, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: "L'annonce disparaît d'elle-même après cette date" }
+
+      - name: temoignages
+        label: Témoignages
+        file: src/data/temoignages.json
+        format: json
+        fields:
+          - label: Témoignages
+            name: temoignages
+            widget: list
+            label_singular: témoignage
+            summary: '{{fields.nom}}'
+            fields:
+              - { label: Texte du témoignage, name: texte, widget: text }
+              - { label: Nom, name: nom, widget: string }
+              - { label: Activité, name: activite, widget: string, required: false, hint: "Ex. : promoteur de ASMY Création" }
+
+      - name: faq
+        label: Questions fréquentes
+        file: src/data/faq.json
+        format: json
+        fields:
+          - label: Questions
+            name: questions
+            widget: list
+            label_singular: question
+            summary: '{{fields.question}}'
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Réponse, name: reponse, widget: text }
+
+      - name: contact
+        label: Coordonnées, horaires et réseaux
+        file: src/data/contact.json
+        format: json
+        fields:
+          - { label: Numéro WhatsApp principal (indicatif sans +), name: whatsapp, widget: string, hint: "Ex. : 22374531003" }
+          - label: Numéros de téléphone
+            name: telephones
+            widget: list
+            label_singular: numéro
+            summary: '{{fields.texte}}'
+            fields:
+              - { label: Numéro affiché, name: texte, widget: string, hint: "Ex. : +223 74 53 10 03" }
+              - { label: Numéro pour WhatsApp (sans + ni espaces), name: wa, widget: string }
+          - { label: E-mail principal, name: email, widget: string }
+          - { label: E-mail secondaire, name: emailSecondaire, widget: string, required: false }
+          - { label: Adresse, name: adresse, widget: string }
+          - { label: Horaires de réponse, name: horaires, widget: string }
+          - { label: Lien TikTok, name: tiktok, widget: string, required: false }
+          - { label: Lien Facebook, name: facebook, widget: string, required: false }
+          - { label: Lien de la boutique Chariow, name: boutique, widget: string }
+          - { label: Photo de Cheick Oumar (page À propos), name: photo, widget: image, required: false }

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../data/site.js';
 import { wa } from '../lib/liens.js';
 import IconeWa from '../components/IconeWa.astro';
+import Promo from '../components/Promo.astro';
 
 const { title, description = site.description, leger = false } = Astro.props;
 const titre = title ? `${title} | ${site.nom}` : `${site.nom} : ${site.slogan}`;
@@ -20,6 +21,7 @@ const donnees = {
   telephone: '+' + site.whatsapp,
   email: site.email,
   image: new URL('/images/logo.png', Astro.site),
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '15:00' }],
   address: { '@type': 'PostalAddress', streetAddress: site.adresse, addressLocality: 'Bamako', addressCountry: 'ML' },
 };
 ---
@@ -53,6 +55,7 @@ const donnees = {
 </head>
 <body>
   <a class="passer" href="#contenu">Aller au contenu</a>
+  {!leger && <Promo />}
   {leger ? (
     <header class="entete entete-leger"><a class="logo" href="/"><img src="/images/logo.png" alt="Cabinet TT" width="62" height="48" /></a></header>
   ) : (
@@ -94,9 +97,10 @@ const donnees = {
               <li><a href={wa()}>Écrire sur WhatsApp</a></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li>{site.adresse}</li>
+              <li class="horaires">{site.horaires}</li>
               {r.tiktok && <li><a href={r.tiktok} rel="noopener">TikTok</a></li>}
               {r.facebook && <li><a href={r.facebook} rel="noopener">Facebook</a></li>}
-              <li><a href={site.boutique} rel="noopener">Boutique Chariow</a></li>
+              {site.boutique && <li><a href={site.boutique} rel="noopener">Boutique Chariow</a></li>}
             </ul>
           </div>
         </div>
