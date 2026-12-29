@@ -16,7 +16,7 @@ import { wa, fcfa } from '../lib/liens.js';
   <dialog id={`f${i}`} class="fenetre">
     <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
     <h2>{f.titre}</h2>
-    <p class="infos"><strong>Public :</strong> {f.public}<br /><strong>Durée :</strong> {f.duree}<br /><strong>Tarif :</strong> {fcfa(f.prix)}</p>
+    <p class="infos"><strong>Public :</strong> {f.public}<br /><strong>Durée :</strong> {f.duree}<br /><strong>Tarif :</strong> {fcfa(f.prix)}<br /><strong>Lieu :</strong> en présentiel à Bamako ou en ligne<br /><strong>Paiement :</strong> Orange Money ou Moov Money à l'inscription</p>
     <h3>Programme</h3>
     <ul class="liste">{f.programme.map((x) => <li>{x}</li>)}</ul>
     <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, je veux m'inscrire à la formation « ${f.titre} ».`)}>S'inscrire sur WhatsApp</a>

@@ -3,9 +3,10 @@ import '../styles/global.css';
 import { site } from '../data/site.js';
 import { wa } from '../lib/liens.js';
 import IconeWa from '../components/IconeWa.astro';
+import Suivi from '../components/Suivi.astro';
 import Promo from '../components/Promo.astro';
 
-const { title, description = site.description, leger = false } = Astro.props;
+const { title, description = site.description, leger = false, image = '/images/logo.png' } = Astro.props;
 const titre = title ? `${title} | ${site.nom}` : `${site.nom} : ${site.slogan}`;
 const chemin = Astro.url.pathname;
 const actif = (href) => (chemin === href || chemin.startsWith(href) ? 'page' : undefined);
@@ -39,7 +40,7 @@ const donnees = {
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:image" content={new URL('/images/logo.png', Astro.site)} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
@@ -52,6 +53,7 @@ const donnees = {
     } catch (e) {}
   </script>
   <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
+  <Suivi />
 </head>
 <body>
   <a class="passer" href="#contenu">Aller au contenu</a>
@@ -97,6 +99,7 @@ const donnees = {
               <li><a href={wa()}>Écrire sur WhatsApp</a></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li>{site.adresse}</li>
+              <li><a href="/confidentialite/">Confidentialité</a></li>
               <li class="horaires">{site.horaires}</li>
               {r.tiktok && <li><a href={r.tiktok} rel="noopener">TikTok</a></li>}
               {r.facebook && <li><a href={r.facebook} rel="noopener">Facebook</a></li>}

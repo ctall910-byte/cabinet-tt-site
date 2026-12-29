@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/produits.json';
+import temo from '../../data/temoignages.json';
+import { wa, fcfa } from '../../lib/liens.js';
+const p = data.produits.find((x) => x.lien?.includes('prd_atupxxwa'));
+const gratuit = data.produits.find((x) => x.gratuit && x.titre.startsWith('Sépare'));
+const t = temo.temoignages[0];
+const acheter = `Acheter le guide : ${fcfa(p.prix)}`;
+---
+<Base leger title="Savez-vous ce que votre commerce gagne ?" description={p.texte} image={p.image}>
+  <main>
+    <section class="hero"><div class="conteneur hero-grille vente">
+      <div>
+        <h1>Vous vendez tous les jours. Mais combien gagnez-vous vraiment ?</h1>
+        <p class="promesse">{p.titre} : des méthodes simples, avec des exemples en FCFA.</p>
+        <p class="prix">{fcfa(p.prix)} {p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>
+        <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a></div>
+        <p>Paiement par Mobile Money sur notre boutique Chariow.</p>
+      </div>
+      <img src={p.image} alt={p.titre} width="600" height="450" />
+    </div></section>
+    <section class="section alterne"><div class="conteneur">
+      <h2 class="section-titre">Ce guide est pour vous si</h2>
+      <ul class="liste"><li>l’argent du commerce et celui de la maison se mélangent ;</li><li>la caisse se vide et vous ne savez pas pourquoi ;</li><li>vous ne connaissez pas votre marge sur chaque vente.</li></ul>
+      <h2 class="section-titre">Ce que vous recevez</h2>
+      <ul class="liste"><li>Le cahier de caisse</li><li>Le calcul des marges</li><li>Le suivi de la trésorerie</li><li>Le tableau de bord</li><li>7 fiches pratiques</li></ul>
+    </div></section>
+    <section class="section"><div class="conteneur">
+      <h2 class="section-titre">Qui l’a écrit</h2>
+      <p>Cheick Oumar TALL, titulaire d’un master en comptabilité, contrôle et audit, enseignant et formateur à Bamako.</p>
+      {t && <blockquote class="carte"><p>« {t.texte} »</p><span class="meta">{t.nom}, {t.activite} (client accompagné par le Cabinet TT)</span></blockquote>}
+      <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a><a class="btn btn-contour" href={wa(`Bonjour Cabinet TT, j'ai une question sur le guide « ${p.titre} ».`)}>Poser une question</a></div>
+      {gratuit && <p>Pas encore prêt ? <a href={gratuit.lien}>Recevez d’abord le guide gratuit « {gratuit.titre} »</a>.</p>}
+      <p><a href="/">Voir tout le Cabinet TT</a> · <a href="/confidentialite/">Confidentialité</a></p>
+    </div></section>
+  </main>
+  <div class="barre-achat"><a class="btn" href={p.lien}>{acheter}</a></div>
+</Base>
+<style is:global>
+  .vente img { width: 100%; height: auto; border-radius: var(--rayon); }
+  .vente .prix { font-size: 1.8rem; font-weight: 700; color: var(--titre); }
+  .vente .prix s { font-size: 1.1rem; font-weight: 400; margin-left: .5rem; }
+  @media (min-width: 800px) { .vente { grid-template-columns: 1.2fr 1fr; } .barre-achat { display: none; } }
+  @media (max-width: 799px) {
+    .barre-achat { position: fixed; inset: auto 0 0; z-index: 55; padding: .7rem 1rem; background: var(--surface); border-top: 1px solid var(--bord); }
+    .barre-achat .btn { display: flex; justify-content: center; }
+    body:has(.barre-achat) { padding-bottom: 5rem; }
+    body:has(.barre-achat) .wa-flottant { bottom: 5.5rem; }
+  }
+</style>

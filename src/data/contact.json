@@ -1,8 +1,14 @@
 {
   "whatsapp": "22374531003",
   "telephones": [
-    { "texte": "+223 74 53 10 03", "wa": "22374531003" },
-    { "texte": "+223 64 68 01 52", "wa": "22364680152" }
+    {
+      "texte": "+223 74 53 10 03",
+      "wa": "22374531003"
+    },
+    {
+      "texte": "+223 64 68 01 52",
+      "wa": "22364680152"
+    }
   ],
   "email": "Contact.cabinet.tt@gmail.com",
   "emailSecondaire": "Cotall910@gmail.com",
@@ -11,5 +17,7 @@
   "tiktok": "",
   "facebook": "",
   "boutique": "https://cabinet-tt.mychariow.com",
-  "photo": "/images/cheick-oumar.jpg"
+  "photo": "/images/cheick-oumar.jpg",
+  "metaPixel": "",
+  "tiktokPixel": ""
 }

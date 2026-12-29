@@ -6,17 +6,18 @@ import Ticker from '../components/Ticker.astro';
 import Icone from '../components/Icone.astro';
 import Vignette from '../components/Vignette.astro';
 import ArticleCarte from '../components/ArticleCarte.astro';
-import IconeWa from '../components/IconeWa.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site.js';
 import produitsData from '../data/produits.json';
 import temoignagesData from '../data/temoignages.json';
 const produits = produitsData.produits;
 const temoignages = temoignagesData.temoignages;
-import { wa } from '../lib/liens.js';
+import { wa, fcfa } from '../lib/liens.js';
 
 const articles = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date).slice(0, 3);
 const guides = produits.filter((p) => p.type === 'ebook' && !p.gratuit);
+const phare = produits.find((p) => p.lien?.includes('prd_atupxxwa'));
+const offert = produits.find((p) => p.gratuit && p.titre.startsWith('Sépare'));
 const vedettes = guides.slice(0, 3);
 const icones = ['formations', 'fiscalite', 'gestion', 'solutions', 'boutique', 'ressources'];
 const confiance = [
@@ -31,12 +32,14 @@ const confiance = [
     <section class="hero">
       <div class="conteneur hero-grille">
         <div class="rv">
-          <h1>Gérer, investir, grandir : votre commerce mérite des bases solides.</h1>
+          <h1>Savez-vous ce que votre commerce gagne vraiment ?</h1>
           <p class="promesse">Le Cabinet TT accompagne les petits commerçants et les entrepreneurs du Mali : formation, mise en règle, gestion et outils simples.</p>
           <div class="boutons">
-            <a class="btn btn-wa" href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}><IconeWa />Écrire sur WhatsApp</a>
-            <a class="btn btn-contour" href="/diagnostic/">Faire le diagnostic gratuit</a>
+            <a class="btn" href="/guide/comptabilite/">Voir le guide à {fcfa(phare.prix)}</a>
+            <a class="btn btn-contour" href={offert.lien}>Recevoir le guide gratuit</a>
           </div>
+          <p>Une autre question ? <a href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}>Écrivez-nous sur WhatsApp</a>.</p>
+        </div>
         </div>
         <LogoAnime />
       </div>

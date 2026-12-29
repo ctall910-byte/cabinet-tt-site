@@ -144,4 +144,6 @@ collections:
           - { label: Lien TikTok, name: tiktok, widget: string, required: false }
           - { label: Lien Facebook, name: facebook, widget: string, required: false }
           - { label: Lien de la boutique Chariow, name: boutique, widget: string }
+          - { label: Identifiant du pixel Meta (Facebook), name: metaPixel, widget: string, required: false }
+          - { label: Identifiant du pixel TikTok, name: tiktokPixel, widget: string, required: false }
           - { label: Photo de Cheick Oumar (page À propos), name: photo, widget: image, required: false }
