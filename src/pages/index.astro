@@ -36,10 +36,10 @@ const confiance = [
           <p class="promesse">Le Cabinet TT accompagne les petits commerçants et les entrepreneurs du Mali : formation, mise en règle, gestion et outils simples.</p>
           <div class="boutons">
             <a class="btn" href="/guide/comptabilite/">Voir le guide à {fcfa(phare.prix)}</a>
-            <a class="btn btn-contour" href={offert.lien}>Recevoir le guide gratuit</a>
+            <a class="btn btn-contour" href={offert.lien} data-gratuit>Recevoir le guide gratuit</a>
           </div>
+          <p>Paiement par Mobile Money sur notre boutique Chariow.</p>
           <p>Une autre question ? <a href={wa("Bonjour Cabinet TT, j'ai vu votre site et je voudrais en savoir plus.")}>Écrivez-nous sur WhatsApp</a>.</p>
-        </div>
         </div>
         <LogoAnime />
       </div>
@@ -52,20 +52,20 @@ const confiance = [
 
     <section class="section alterne">
       <div class="conteneur">
+        <h2 class="section-titre">Nos guides les plus utiles</h2>
+        <div class="grille trois">{vedettes.map((p, i) => <Vignette p={p} i={i} />)}</div>
+        <p style="margin-top:1.25rem"><a class="btn btn-contour" href="/boutique/">Voir tous les guides</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
         <h2 class="section-titre">Ce que nous faisons</h2>
         <div class="grille trois">
           {site.domaines.map((d, i) => (
             <a class="carte rv" style={`--i:${i}`} href={d.href}><Icone nom={icones[i]} /><h3>{d.titre}</h3><p>{d.texte}</p><span class="lien">{d.lien} →</span></a>
           ))}
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="conteneur">
-        <h2 class="section-titre">Nos guides les plus utiles</h2>
-        <div class="grille trois">{vedettes.map((p, i) => <Vignette p={p} i={i} />)}</div>
-        <p style="margin-top:1.25rem"><a class="btn btn-contour" href="/boutique/">Voir tous les guides</a></p>
       </div>
     </section>
 
