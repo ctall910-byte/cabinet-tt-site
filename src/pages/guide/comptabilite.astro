@@ -27,11 +27,14 @@ const acheter = `Acheter le guide : ${fcfa(p.prix)}`;
       <ul class="liste"><li>Le cahier de caisse</li><li>Le calcul des marges</li><li>Le suivi de la trésorerie</li><li>Le tableau de bord</li><li>7 fiches pratiques</li></ul>
     </div></section>
     <section class="section"><div class="conteneur">
+      <h2 class="section-titre">Comment l’obtenir</h2>
+      <ol class="liste"><li>Touchez « Acheter le guide ».</li><li>Payez par Mobile Money sur Chariow.</li><li>Téléchargez votre guide.</li></ol>
+      <p>Un problème pour payer ? <a href={wa(`Bonjour Cabinet TT, j'ai un problème pour acheter « ${p.titre} ».`)}>Écrivez-nous sur WhatsApp</a>.</p>
       <h2 class="section-titre">Qui l’a écrit</h2>
       <p>Cheick Oumar TALL, titulaire d’un master en comptabilité, contrôle et audit, enseignant et formateur à Bamako.</p>
       {t && <blockquote class="carte"><p>« {t.texte} »</p><span class="meta">{t.nom}, {t.activite} (client accompagné par le Cabinet TT)</span></blockquote>}
       <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a><a class="btn btn-contour" href={wa(`Bonjour Cabinet TT, j'ai une question sur le guide « ${p.titre} ».`)}>Poser une question</a></div>
-      {gratuit && <p>Pas encore prêt ? <a href={gratuit.lien}>Recevez d’abord le guide gratuit « {gratuit.titre} »</a>.</p>}
+      {gratuit && <p>Pas encore prêt ? <a href={gratuit.lien} data-gratuit>Recevez d’abord le guide gratuit « {gratuit.titre} »</a>.</p>}
       <p><a href="/">Voir tout le Cabinet TT</a> · <a href="/confidentialite/">Confidentialité</a></p>
     </div></section>
   </main>
@@ -43,6 +46,8 @@ const acheter = `Acheter le guide : ${fcfa(p.prix)}`;
   .vente .prix s { font-size: 1.1rem; font-weight: 400; margin-left: .5rem; }
   @media (min-width: 800px) { .vente { grid-template-columns: 1.2fr 1fr; } .barre-achat { display: none; } }
   @media (max-width: 799px) {
+    .vente > img { order: -1; max-height: 230px; object-fit: contain; }
+    .vente.hero-grille { gap: 1rem; }
     .barre-achat { position: fixed; inset: auto 0 0; z-index: 55; padding: .7rem 1rem; background: var(--surface); border-top: 1px solid var(--bord); }
     .barre-achat .btn { display: flex; justify-content: center; }
     body:has(.barre-achat) { padding-bottom: 5rem; }
