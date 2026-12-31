@@ -19,3 +19,6 @@ Le jeton est comme un mot de passe : ne le partagez pas.
 - **Formations, guides, promo, témoignages, FAQ, coordonnées** : menu « Formations, guides, promo et réglages ».
 - Après « Publier » ou « Enregistrer », le site se met à jour en 1 à 2 minutes.
 - Les prix de la boutique restent aussi à modifier sur Chariow : le panneau ne change pas Chariow.
+
+
+
