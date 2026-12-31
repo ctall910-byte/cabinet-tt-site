@@ -1,8 +1,10 @@
 ---
 import { site } from '../data/site.js';
 import { wa, fcfa } from '../lib/liens.js';
+import { guides, code } from '../data/guides.js';
 const { p, i = 0 } = Astro.props;
 const lien = p.lien || site.boutique;
+const page = !p.gratuit && guides[code(p)] ? `/guide/${guides[code(p)].slug}/` : null;
 const disponible = p.gratuit || p.prix || p.prixLibre;
 let prix = p.statut || 'Bientôt disponible';
 if (p.gratuit) prix = 'Gratuit';
@@ -17,9 +19,10 @@ const promo = p.prixBarre ? Math.round((1 - p.prix / p.prixBarre) * 100) : 0;
     {p.statut && <span class="etiquette">{p.statut}</span>}
   </div>
   <div class="vignette-corps">
-    <h3>{p.titre}</h3>
+    <h3>{page ? <a href={page}>{p.titre}</a> : p.titre}</h3>
     <p>{p.texte}</p>
     {!p.statut && <p class="prix">{prix}{p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>}
+    {page && <a href={page}>Voir les détails →</a>}
     {disponible && lien
       ? <a class="btn" href={lien} data-gratuit={p.gratuit ? '' : undefined} rel="noopener">{p.gratuit ? 'Télécharger gratuitement' : 'Voir sur Chariow'}</a>
       : <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, prévenez-moi quand « ${p.titre} » sera disponible.`)}>Être prévenu du lancement</a>}

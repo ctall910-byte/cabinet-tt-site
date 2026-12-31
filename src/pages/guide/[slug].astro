@@ -2,19 +2,25 @@
 import Base from '../../layouts/Base.astro';
 import data from '../../data/produits.json';
 import temo from '../../data/temoignages.json';
+import { guides, code } from '../../data/guides.js';
 import { wa, fcfa } from '../../lib/liens.js';
-const p = data.produits.find((x) => x.lien?.includes('prd_atupxxwa'));
+export function getStaticPaths() {
+  return data.produits.filter((p) => guides[code(p)] && (p.prix || p.prixLibre))
+    .map((p) => ({ params: { slug: guides[code(p)].slug }, props: { p, g: guides[code(p)] } }));
+}
+const { p, g } = Astro.props;
 const gratuit = data.produits.find((x) => x.gratuit && x.titre.startsWith('Sépare'));
-const t = temo.temoignages[0];
-const acheter = `Acheter le guide : ${fcfa(p.prix)}`;
+const t = ['comptabilite', 'gestion-excel'].includes(g.slug) && temo.temoignages[0];
+const prix = p.prix ? fcfa(p.prix) : `à partir de ${fcfa(p.prixLibre)}`;
+const acheter = `Acheter : ${prix}`;
 ---
-<Base leger title="Savez-vous ce que votre commerce gagne ?" description={p.texte} image={p.image}>
+<Base leger title={p.titre} description={p.texte} image={p.image}>
   <main>
     <section class="hero"><div class="conteneur hero-grille vente">
       <div>
-        <h1>Vous vendez tous les jours. Mais combien gagnez-vous vraiment ?</h1>
-        <p class="promesse">{p.titre} : des méthodes simples, avec des exemples en FCFA.</p>
-        <p class="prix">{fcfa(p.prix)} {p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>
+        <h1>{g.titre}</h1>
+        <p class="promesse"><strong>{p.titre}</strong>. {p.texte}</p>
+        <p class="prix">{prix} {p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>
         <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a></div>
         <p>Paiement par Mobile Money sur notre boutique Chariow.</p>
       </div>
@@ -22,20 +28,19 @@ const acheter = `Acheter le guide : ${fcfa(p.prix)}`;
     </div></section>
     <section class="section alterne"><div class="conteneur">
       <h2 class="section-titre">Ce guide est pour vous si</h2>
-      <ul class="liste"><li>l’argent du commerce et celui de la maison se mélangent ;</li><li>la caisse se vide et vous ne savez pas pourquoi ;</li><li>vous ne connaissez pas votre marge sur chaque vente.</li></ul>
+      <ul class="liste">{g.pour.map((x) => <li>{x}</li>)}</ul>
       <h2 class="section-titre">Ce que vous recevez</h2>
-      <ul class="liste"><li>Le cahier de caisse</li><li>Le calcul des marges</li><li>Le suivi de la trésorerie</li><li>Le tableau de bord</li><li>7 fiches pratiques</li></ul>
+      <ul class="liste">{g.recoit.map((x) => <li>{x}</li>)}</ul>
     </div></section>
     <section class="section"><div class="conteneur">
       <h2 class="section-titre">Comment l’obtenir</h2>
-      <ol class="liste"><li>Touchez « Acheter le guide ».</li><li>Payez par Mobile Money sur Chariow.</li><li>Téléchargez votre guide.</li></ol>
-      <p>Un problème pour payer ? <a href={wa(`Bonjour Cabinet TT, j'ai un problème pour acheter « ${p.titre} ».`)}>Écrivez-nous sur WhatsApp</a>.</p>
-      <h2 class="section-titre">Qui l’a écrit</h2>
-      <p>Cheick Oumar TALL, titulaire d’un master en comptabilité, contrôle et audit, enseignant et formateur à Bamako.</p>
+      <ol class="liste"><li>Touchez le bouton « Acheter ».</li><li>Payez par Mobile Money sur Chariow.</li><li>Téléchargez votre guide.</li></ol>
+      <h2 class="section-titre">Qui vous accompagne</h2>
+      <p>Le Cabinet TT, dirigé par Cheick Oumar TALL, titulaire d’un master en comptabilité, contrôle et audit, enseignant et formateur.</p>
       {t && <blockquote class="carte"><p>« {t.texte} »</p><span class="meta">{t.nom}, {t.activite} (client accompagné par le Cabinet TT)</span></blockquote>}
       <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a><a class="btn btn-contour" href={wa(`Bonjour Cabinet TT, j'ai une question sur le guide « ${p.titre} ».`)}>Poser une question</a></div>
       {gratuit && <p>Pas encore prêt ? <a href={gratuit.lien} data-gratuit>Recevez d’abord le guide gratuit « {gratuit.titre} »</a>.</p>}
-      <p><a href="/">Voir tout le Cabinet TT</a> · <a href="/confidentialite/">Confidentialité</a></p>
+      <p><a href="/guide/">Tous les guides</a> · <a href="/">Le Cabinet TT</a> · <a href="/confidentialite/">Confidentialité</a></p>
     </div></section>
   </main>
   <div class="barre-achat"><a class="btn" href={p.lien}>{acheter}</a></div>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnTete from '../../components/EnTete.astro';
+import Vignette from '../../components/Vignette.astro';
+import data from '../../data/produits.json';
+const liste = data.produits.filter((p) => p.type === 'ebook');
+---
+<Base title="Nos guides" description="Les guides du Cabinet TT : comptabilité, gestion, argent et entreprise, avec des exemples en FCFA.">
+  <main>
+    <EnTete titre="Nos guides" intro="Choisissez le guide qui répond à votre problème." />
+    <section class="section alterne"><div class="conteneur"><div class="grille trois">{liste.map((p, i) => <Vignette p={p} i={i} />)}</div></div></section>
+  </main>
+</Base>
