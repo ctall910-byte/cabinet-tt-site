@@ -22,7 +22,7 @@ const tiktok = String(contact.tiktokPixel || '').replace(/[^A-Z0-9]/gi, '');
     if (!a) return;
     var chariow = a.hostname.endsWith('mychariow.com');
     if (!chariow && a.hostname !== 'wa.me') return;
-    var nom = chariow ? 'InitiateCheckout' : 'Contact';
+    var nom = !chariow ? 'Contact' : a.hasAttribute('data-gratuit') ? 'Lead' : 'InitiateCheckout';
     if (window.fbq) fbq('track', nom);
     if (window.ttq) ttq.track(nom);
     if (chariow) {

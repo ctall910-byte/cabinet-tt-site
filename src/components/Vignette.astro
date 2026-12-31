@@ -21,7 +21,7 @@ const promo = p.prixBarre ? Math.round((1 - p.prix / p.prixBarre) * 100) : 0;
     <p>{p.texte}</p>
     {!p.statut && <p class="prix">{prix}{p.prixBarre && <s>{fcfa(p.prixBarre)}</s>}</p>}
     {disponible && lien
-      ? <a class="btn" href={lien} rel="noopener">{p.gratuit ? 'Télécharger gratuitement' : 'Voir sur Chariow'}</a>
+      ? <a class="btn" href={lien} data-gratuit={p.gratuit ? '' : undefined} rel="noopener">{p.gratuit ? 'Télécharger gratuitement' : 'Voir sur Chariow'}</a>
       : <a class="btn btn-wa" href={wa(`Bonjour Cabinet TT, prévenez-moi quand « ${p.titre} » sera disponible.`)}>Être prévenu du lancement</a>}
   </div>
 </article>
