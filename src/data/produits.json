@@ -107,9 +107,9 @@
     },
     {
       "type": "solution",
-      "titre": "Technote",
-      "texte": "Application pour les enseignants : suivre ses classes et ses notes simplement.",
-      "statut": "En développement",
+      "titre": "TeachNote",
+      "texte": "Le carnet de l’enseignant : classes, appel, notes et heures payées.",
+      "statut": "À essayer",
       "image": "/images/produits/technote.png",
       "logo": true
     },

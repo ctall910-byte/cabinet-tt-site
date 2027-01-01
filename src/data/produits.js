@@ -16,6 +16,6 @@ export const produits = [
   { type: 'ebook', titre: 'Reprenez le contrôle de votre temps', texte: 'Un guide de 36 pages pour savoir où passent vos heures et vous concentrer sur l’essentiel.', prixLibre: 600, image: cdn('j2rdG6Vnso91Kro665LRMy9eoGy2xVvUadGnZrx1.jpg') },
   { type: 'ebook', gratuit: true, titre: "Le dico de l'entrepreneur", texte: '55 termes financiers expliqués simplement, avec un exemple en FCFA pour chacun. 59 pages.', image: cdn('5OxsLPgbpo7uI3aFrJYawbFwhEZJh7qHNPWuQz0x.jpg') },
   { type: 'ebook', gratuit: true, titre: 'Sépare ton argent, sauve ton business', texte: "La méthode des 2 poches pour ne plus mélanger l'argent du commerce et celui de la famille.", image: cdn('ncbGFHAfkKBBCDiNyPFKfDHopWAoI5eK2wnQ3G4s.jpg') },
-  { type: 'solution', titre: 'Technote', texte: 'Application pour les enseignants : suivre ses classes et ses notes simplement.', statut: 'En développement', image: '/images/produits/technote.png', logo: true },
+  { type: 'solution', titre: 'TeachNote', texte: 'Application pour les enseignants : suivre ses classes et ses notes simplement.', statut: 'En développement', image: '/images/produits/technote.png', logo: true },
   { type: 'solution', titre: 'Ne ka Djaté', texte: 'Comptabilité simplifiée pour petits commerces : ventes, dépenses et bénéfice.', statut: 'En développement', image: '/images/produits/neka-djate.png', logo: true },
 ];

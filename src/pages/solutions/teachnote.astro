@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { wa } from '../../lib/liens.js';
+const essai = 'https://ctall910-byte.github.io/carnet-prof/';
+const question = wa('Bonjour Cabinet TT, j’ai une question sur TeachNote.');
+const m = '/images/teachnote/';
+const ecrans = [
+  ['01', 'Votre journée d’un coup d’œil', 'Les cours du jour, avec l’appel et le cahier de texte à portée de doigt.'],
+  ['02', 'Toutes vos classes', 'Même quand vous enseignez dans plusieurs établissements.'],
+  ['05', 'L’appel en quelques secondes', 'Touchez un statut : présent, absent, absence justifiée ou malade.'],
+  ['07', 'Les notes sans calculatrice', 'Saisissez les notes, la note de classe se calcule.'],
+  ['08', 'Le cahier de texte', 'Notez chaque leçon et exportez en PDF.'],
+  ['10', 'Vos heures et vos paiements', 'Ce qui est reçu, dû et impayé, en FCFA.'],
+];
+---
+<Base title="TeachNote, le carnet de l’enseignant" description="Classes, appel, notes, cahier de texte et suivi des heures payées dans votre téléphone." image={m + 'large.jpg'}>
+  <main>
+    <section class="hero"><div class="conteneur">
+      <h1>Prof, vos cahiers débordent ?</h1>
+      <p class="promesse">TeachNote réunit vos classes, l’appel, les notes, le cahier de texte et vos heures payées dans votre téléphone.</p>
+      <div class="boutons"><a class="btn" href={essai} data-gratuit>Essayer TeachNote</a><a class="btn btn-contour" href={question}>Poser une question</a></div>
+      <p>En français. Fonctionne sans internet une fois installée.</p>
+      <video class="v-mobile" controls playsinline preload="none" poster={m + 'mobile.jpg'} src={m + 'mobile.mp4'}></video>
+      <video class="v-large" controls playsinline preload="none" poster={m + 'large.jpg'} src={m + 'large.mp4'}></video>
+    </div></section>
+    <section class="section alterne"><div class="conteneur">
+      <h2 class="section-titre">Ce que vous faites avec</h2>
+      <div class="grille trois">{ecrans.map(([n, t, x]) => <article class="carte ecran"><img src={`${m}${n}.webp`} alt={t} width="450" height="888" loading="lazy" /><h3>{t}</h3><p>{x}</p></article>)}</div>
+      <p>Les noms et les montants visibles sur les écrans sont fictifs.</p>
+    </div></section>
+    <section class="section"><div class="conteneur">
+      <h2 class="section-titre">Pour qui ?</h2>
+      <p>Pour les enseignants du Mali, surtout avec plusieurs classes ou plusieurs établissements.</p>
+      <div class="boutons"><a class="btn" href={essai} data-gratuit>Essayer TeachNote</a><a class="btn btn-contour" href={question}>Poser une question</a></div>
+    </div></section>
+  </main>
+</Base>
+<style>
+  video { display: block; width: 100%; border-radius: 16px; margin: 1.5rem auto 0; }
+  .v-mobile { max-width: 320px; aspect-ratio: 9/16; }
+  .v-large { display: none; max-width: 900px; aspect-ratio: 16/9; }
+  @media (min-width: 800px) { .v-mobile { display: none; } .v-large { display: block; } }
+  .ecran img { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto 1rem; border-radius: 16px; }
+</style>

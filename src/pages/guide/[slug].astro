@@ -13,6 +13,7 @@ const gratuit = data.produits.find((x) => x.gratuit && x.titre.startsWith('Sépa
 const t = ['comptabilite', 'gestion-excel'].includes(g.slug) && temo.temoignages[0];
 const prix = p.prix ? fcfa(p.prix) : `à partir de ${fcfa(p.prixLibre)}`;
 const acheter = `Acheter : ${prix}`;
+const autres = data.produits.filter((x) => x !== p && guides[code(x)] && (x.prix || x.prixLibre)).slice(0, 3);
 ---
 <Base leger title={p.titre} description={p.texte} image={p.image}>
   <main>
@@ -35,11 +36,17 @@ const acheter = `Acheter : ${prix}`;
     <section class="section"><div class="conteneur">
       <h2 class="section-titre">Comment l’obtenir</h2>
       <ol class="liste"><li>Touchez le bouton « Acheter ».</li><li>Payez par Mobile Money sur Chariow.</li><li>Téléchargez votre guide.</li></ol>
+      <h2 class="section-titre">Vos questions</h2>
+      <details><summary>Comment je paie ?</summary><p>Par Mobile Money, sur notre boutique Chariow.</p></details>
+      <details><summary>Et si je ne reçois pas mon guide ?</summary><p>Écrivez-nous sur WhatsApp avec le nom du guide et la date de votre paiement.</p></details>
+      <details><summary>Puis-je poser une question avant d’acheter ?</summary><p>Oui, avec le bouton « Poser une question » plus bas.</p></details>
       <h2 class="section-titre">Qui vous accompagne</h2>
       <p>Le Cabinet TT, dirigé par Cheick Oumar TALL, titulaire d’un master en comptabilité, contrôle et audit, enseignant et formateur.</p>
       {t && <blockquote class="carte"><p>« {t.texte} »</p><span class="meta">{t.nom}, {t.activite} (client accompagné par le Cabinet TT)</span></blockquote>}
       <div class="boutons"><a class="btn" href={p.lien}>{acheter}</a><a class="btn btn-contour" href={wa(`Bonjour Cabinet TT, j'ai une question sur le guide « ${p.titre} ».`)}>Poser une question</a></div>
       {gratuit && <p>Pas encore prêt ? <a href={gratuit.lien} data-gratuit>Recevez d’abord le guide gratuit « {gratuit.titre} »</a>.</p>}
+      <h2 class="section-titre">D’autres guides</h2>
+      <ul class="liste">{autres.map((x) => <li><a href={`/guide/${guides[code(x)].slug}/`}>{x.titre}</a></li>)}</ul>
       <p><a href="/guide/">Tous les guides</a> · <a href="/">Le Cabinet TT</a> · <a href="/confidentialite/">Confidentialité</a></p>
     </div></section>
   </main>
